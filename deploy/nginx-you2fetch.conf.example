@@ -1,0 +1,28 @@
+server {
+    listen 80;
+    server_name example.com;  # Замените на ваш домен / IP
+
+    # Если фронтенд на этом же сервере и собран в /var/www/you2fetch_front
+    # root /var/www/you2fetch_front;
+    # try_files $uri /index.html;
+
+    # Проксирование API (без префикса). Если нужен префикс - используйте URL_PREFIX.
+    location /api/ {
+        proxy_pass         http://127.0.0.1:8000/api/;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 300;
+        client_max_body_size 512M;  # запас
+    }
+
+    # Заглушка health (опционально для балансировщика)
+    location /healthz { return 200 'ok'; add_header Content-Type text/plain; }
+
+    # Безопасные заголовки (минимум)
+    add_header X-Content-Type-Options nosniff;
+    add_header X-Frame-Options SAMEORIGIN;
+    add_header Referrer-Policy strict-origin-when-cross-origin;
+    add_header X-XSS-Protection "1; mode=block";
+}

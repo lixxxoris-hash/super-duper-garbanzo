@@ -1,0 +1,17 @@
+[Unit]
+Description=You2Fetch Backend (Gunicorn Flask)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/you2fetch/backend
+EnvironmentFile=/opt/you2fetch/backend/deploy/.env.prod
+ExecStart=/opt/you2fetch/backend/venv/bin/gunicorn wsgi:application --bind 127.0.0.1:8000 --workers 3 --threads 4 --timeout 180
+Restart=on-failure
+RestartSec=5
+User=you2fetch
+Group=you2fetch
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

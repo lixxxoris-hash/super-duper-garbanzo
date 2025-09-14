@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+*.tmp
+*.swp
+logs/
+tmp/
+.venv/
+venv/
+env/
+.git
+.gitignore
+.env
+tests/

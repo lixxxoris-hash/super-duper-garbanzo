@@ -1,0 +1,23 @@
+[Unit]
+Description=You2Fetch Flask backend (Gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/you2fetch/backend
+Environment="PYTHONUNBUFFERED=1" "AUTO_CLEAN_TTL=900" "AUTO_CLEAN_INTERVAL=5" "DEBUG=0" "URL_PREFIX="
+ExecStart=/opt/you2fetch/backend/venv/bin/gunicorn wsgi:application --bind 127.0.0.1:8000 --workers 3 --threads 4 --timeout 180
+Restart=on-failure
+RestartSec=5
+User=you2fetch
+Group=you2fetch
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
+
+# Инструкция по установке:
+# 1. cp you2fetch.service.example /etc/systemd/system/you2fetch.service
+# 2. systemctl daemon-reload
+# 3. systemctl enable --now you2fetch
+# 4. journalctl -u you2fetch -f

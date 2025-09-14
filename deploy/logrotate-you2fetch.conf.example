@@ -1,0 +1,19 @@
+/opt/you2fetch/backend/logs/*.log {
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 you2fetch you2fetch
+    sharedscripts
+    postrotate
+        # Перезапуск не обязателен; если нужны новые дескрипторы — раскомментируйте
+        # systemctl kill -s HUP you2fetch 2>/dev/null || true
+    endscript
+}
+
+# Установка:
+#   sudo cp deploy/logrotate-you2fetch.conf.example /etc/logrotate.d/you2fetch
+# Проверка:
+#   sudo logrotate -d /etc/logrotate.d/you2fetch
